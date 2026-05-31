@@ -6,6 +6,7 @@ import {
   PostDetails,
   PostResponse,
   SocialProvider,
+  SocialProviderCapabilities,
 } from '@gitroom/nestjs-libraries/integrations/social/social.integrations.interface';
 import { lookup } from 'mime-types';
 import sharp from 'sharp';
@@ -33,6 +34,14 @@ import { hasExtension } from '@gitroom/helpers/utils/has.extension';
 export class XProvider extends SocialAbstract implements SocialProvider {
   identifier = 'x';
   name = 'X';
+  capabilities: SocialProviderCapabilities = {
+    supportsThreads: true,
+    supportsPolling: true,
+    supportsMedia: true,
+    maxMediaCount: 4,
+    supportsComments: true,
+    supportsAnalytics: true,
+  };
   isBetweenSteps = false;
   scopes = [] as string[];
   stripLinks = () => !!process.env.STRIP_LINKS_FROM_X_POSTS;
